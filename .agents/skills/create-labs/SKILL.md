@@ -5,7 +5,7 @@ description: "Create or adapt lab deliverables from a lab README and a generic p
 
 # Lab creation
 
-This skill coordinates the preparation of lab deliverables. For presentation formatting, also apply the `marp` skill. To create a file structure or a new skill, apply the `skill-creator` skill.
+This skill coordinates the preparation of lab deliverables. For presentation formatting, also apply the `marp` skill, including its default visual style unless the user provides another style reference. To create a file structure or a new skill, apply the `skill-creator` skill.
 
 ## When to use this skill
 
