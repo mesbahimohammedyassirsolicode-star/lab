@@ -37,7 +37,7 @@ style: |
 
 <!-- _class: title -->
 
-<div class="logos"><img src="../lab-product-backlog/images/ofppt-logo.png" alt="Logo OFPPT"><img src="../lab-product-backlog/images/solicode-logo.png" alt="Logo Solicode"></div>
+<div class="logos"><img src="assets/ofppt-logo.png" alt="Logo OFPPT"><img src="assets/solicode-logo.png" alt="Logo Solicode"></div>
 
 # Découvrir les principes SOLID
 
