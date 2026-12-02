@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Categorie;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class CategorieController extends Controller
@@ -12,6 +13,11 @@ class CategorieController extends Controller
         $categories = Categorie::all();
 
         return view('categories', compact('categories'));
+    }
+
+    public function apiIndex(): JsonResponse
+    {
+        return response()->json(Categorie::all());
     }
 
     public function ajouterCategorie()
@@ -58,5 +64,4 @@ class CategorieController extends Controller
 
         return redirect()->route('categories')->with('success', 'Catégorie supprimée avec succès.');
     }
-
 }

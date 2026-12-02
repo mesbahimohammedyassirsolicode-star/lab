@@ -4,9 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catégories</title>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js" defer></script>
 </head>
 <body>
-    <main>
+    <main x-data="{
+        categories: {{ json_encode($categories) }},
+        editUrl: '{{ route('categories.edit', 'ID') }}',
+        destroyUrl: '{{ route('categories.destroy', 'ID') }}'
+    }">
         <h1>Liste des catégories</h1>
 
         @if (session('success'))
@@ -15,35 +23,35 @@
 
         <p><a href="{{ route('categories.create') }}">Ajouter une catégorie</a></p>
 
-        @if ($categories->isEmpty())
+        <template x-if="categories.length === 0">
             <p>Aucune catégorie n'a encore été ajoutée.</p>
-        @else
-            <table>
-                <thead>
+        </template>
+
+        <table x-show="categories.length > 0" x-cloak>
+            <thead>
+                <tr>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template x-for="categorie in categories" :key="categorie.id">
                     <tr>
-                        <th scope="col">Nom</th>
-                        <th scope="col">Description</th>
-                        <th scope="col">Actions</th>
+                        <td x-text="categorie.nom"></td>
+                        <td x-text="categorie.description || 'Aucune description'"></td>
+                        <td>
+                            <a :href="editUrl.replace('ID', categorie.id)">Modifier</a>
+                            <form :action="destroyUrl.replace('ID', categorie.id)" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit">Supprimer</button>
+                            </form>
+                        </td>
                     </tr>
-                </thead>
-                <tbody>
-                    @foreach ($categories as $categorie)
-                        <tr>
-                            <td>{{ $categorie->nom }}</td>
-                            <td>{{ $categorie->description ?: 'Aucune description' }}</td>
-                            <td>
-                                <a href="{{ route('categories.edit', $categorie->id) }}">Modifier</a>
-                                <form action="{{ route('categories.destroy', $categorie->id) }}" method="POST">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit">Supprimer</button>
-                                </form>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        @endif
+                </template>
+            </tbody>
+        </table>
     </main>
 </body>
 </html>
