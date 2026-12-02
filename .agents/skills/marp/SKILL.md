@@ -25,7 +25,7 @@ Use this skill to create or edit a Marp presentation file (`.md`).
 
 ## Accuracy and content
 
-- Write in simple French (A1 level) and adapt the content to the lab sources: short sentences, common words, one idea per sentence.
+- **Pitch et Notes en Commentaires :** Chaque slide doit inclure le pitch de la présentation en exactement 3 phrases simples ainsi que les notes de l'orateur (exactement 3 phrases simples en français A1), tous deux formatés **en commentaires HTML (`<!-- ... -->`)** à l'intérieur de chaque slide et jamais en texte visible.
 - Identify the student as `Mohammed Yassir Mesbahi` and the supervisor as `ES-SARRAJ Fouad` on the title slide. Never leave a `[Name]` placeholder for them.
 - Do not invent the student's problem or solution. Ask for this information before drafting the corresponding slides; if unavailable, leave explicit placeholders to be completed.
 - For a technical lab, include a Quick Start and a working Hello World example. Declare the language for each code block and verify that the commands and examples match the real environment.
